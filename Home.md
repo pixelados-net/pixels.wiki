@@ -47,12 +47,14 @@ Once it's running, **[[ARCHITECTURE]]** walks through how the codebase is organi
 
 From there, six feature-focused sections go deep on the systems players actually touch, each split across a few pages so no single one runs long:
 
-- **Authentication** ([[AUTH-HANDSHAKE]], [[AUTH-SECURITY]], [[AUTH-SSO]]): the connection state machine, the honest status of the Diffie-Hellman handshake, and how SSO tickets get a player from an external login into a live connection.
+- **Authentication** ([[AUTH-HANDSHAKE]], [[AUTH-SECURITY]], [[AUTH-SSO]]): the connection state machine, the current status of the Diffie-Hellman handshake, and how SSO tickets get a player from an external login into a live connection.
 - **Users** ([[USERS-MODEL]], [[USERS-PROFILE]], [[USERS-BADGES-PERMISSIONS]]): the durable-versus-live player split, profile and figure data, and the badge and permission systems.
 - **Navigator** ([[NAVIGATOR-BROWSING]], [[NAVIGATOR-ROOM-ADS]], [[NAVIGATOR-CREATION-AND-COMPAT]]): the four browsing tabs behind one search packet, room ad promotions, and room creation.
 - **Inventory** ([[INVENTORY-FURNITURE]], [[INVENTORY-WALLET]], [[INVENTORY-COLLECTIONS]]): the furniture inventory model, the currency wallet, and every other owned collection.
 - **Furniture** ([[FURNITURE-MODEL]], [[FURNITURE-INTERACTIONS]], [[FURNITURE-ADVANCED]]): the furniture definition model, the full interaction-type catalog, and the standalone subsystems (rollers, teleports, mystery boxes, and more) built on top of it.
-- **Rooms** ([[ROOMS-RUNTIME]], [[ROOMS-ENTRY]], [[ROOMS-HEIGHTMAP]]): the per-room goroutine and tick model, doors and doorbells, and the 2.5D heightmap and stacking system.
+- **Rooms** ([[ROOMS-RUNTIME]], [[ROOMS-ENTRY]], [[ROOMS-HEIGHTMAP]], [[ROOMS-ENTITIES]]): the per-room goroutine and tick model, doors and doorbells, the 2.5D heightmap and stacking system, and how players, bots, pets, and furniture share and synchronize that one room.
+- **Decoration** ([[DECORATION-SEATING]], [[DECORATION-WALL]], [[DECORATION-AMBIENCE]]): the furniture that acts through movement and the surface system rather than clicks — seats, rollers, teleports, wall items, post-its, room paint, and the mood light.
+- **Games** ([[GAMES-OVERVIEW]], [[GAMES-AREA]], [[GAMES-TEAM]]): the shared engine behind the four server-authoritative furniture games, and what makes Battle Banzai, Freeze, Football, and Tag each distinct.
 
 Beyond the wiki:
 
@@ -72,7 +74,9 @@ Beyond the wiki:
 | Navigator | [[NAVIGATOR-BROWSING]] · [[NAVIGATOR-ROOM-ADS]] · [[NAVIGATOR-CREATION-AND-COMPAT]] |
 | Inventory | [[INVENTORY-FURNITURE]] · [[INVENTORY-WALLET]] · [[INVENTORY-COLLECTIONS]] |
 | Furniture | [[FURNITURE-MODEL]] · [[FURNITURE-INTERACTIONS]] · [[FURNITURE-ADVANCED]] |
-| Rooms | [[ROOMS-RUNTIME]] · [[ROOMS-ENTRY]] · [[ROOMS-HEIGHTMAP]] |
+| Rooms | [[ROOMS-RUNTIME]] · [[ROOMS-ENTRY]] · [[ROOMS-HEIGHTMAP]] · [[ROOMS-ENTITIES]] |
+| Decoration | [[DECORATION-SEATING]] · [[DECORATION-WALL]] · [[DECORATION-AMBIENCE]] |
+| Games | [[GAMES-OVERVIEW]] · [[GAMES-AREA]] · [[GAMES-TEAM]] |
 
 ## Links
 

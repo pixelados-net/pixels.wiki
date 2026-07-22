@@ -1,8 +1,8 @@
 # Security and Encryption
 
-Second page of the Authentication section. It covers the Diffie-Hellman story as it actually stands, the per-environment security policy, and the configuration values you must never ship with defaults. Read [[AUTH-HANDSHAKE]] first for the states these rules apply in.
+Second page of the Authentication section. It covers the current state of the Diffie-Hellman contract, the per-environment security policy, and the configuration values you must never ship with defaults. Read [[AUTH-HANDSHAKE]] first for the states these rules apply in.
 
-## Diffie-Hellman: the honest status
+## Diffie-Hellman: current status
 
 The wire protocol defines an in-band Diffie-Hellman negotiation — RSA-signed prime and generator, an encrypted public key exchange — and `networking/crypto/diffie` defines exactly those contracts:
 

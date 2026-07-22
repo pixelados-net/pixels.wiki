@@ -10,7 +10,7 @@ The **durable player** is the database record and everything reachable from it: 
 
 The **live player** (`internal/realm/player/live`) is an in-memory projection created at login and released at disconnect. It carries hot, frequently-read snapshots — current look, motto, club level, client settings, effect state — so packet handlers and the room engine never touch PostgreSQL to answer "what does this avatar look like right now." A room full of thirty avatars re-renders from memory, not from thirty queries.
 
-The rule keeping the two honest: **durable state is written first, then the live snapshot is updated from the committed result.** A crash between the two costs a stale projection until reconnect, never a lost write. The settings handler shows the shape literally: persist through the service, then `player.SetClientSettings(…)` with the record that came back.
+The rule that keeps the two in sync: **durable state is written first, then the live snapshot is updated from the committed result.** A crash between the two costs a stale projection until reconnect, never a lost write. The settings handler shows the shape literally: persist through the service, then `player.SetClientSettings(…)` with the record that came back.
 
 ```go
 record, err := handler.Service.SetOldChat(context.Background(), playerID, payload.OldChat)
