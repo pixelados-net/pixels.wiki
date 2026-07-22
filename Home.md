@@ -45,6 +45,15 @@ Once it's running, **[[ARCHITECTURE]]** walks through how the codebase is organi
 5. **[[CONFIGURATION]]**: the two settings patterns, naming, and environment versus database config.
 6. **[[INFRASTRUCTURE]]**: fx wiring, zap logging, PostgreSQL scoped transactions, Redis, object storage, i18n, and HTTP.
 
+From there, six feature-focused sections go deep on the systems players actually touch, each split across a few pages so no single one runs long:
+
+- **Authentication** ([[AUTH-HANDSHAKE]], [[AUTH-SECURITY]], [[AUTH-SSO]]): the connection state machine, the honest status of the Diffie-Hellman handshake, and how SSO tickets get a player from an external login into a live connection.
+- **Users** ([[USERS-MODEL]], [[USERS-PROFILE]], [[USERS-BADGES-PERMISSIONS]]): the durable-versus-live player split, profile and figure data, and the badge and permission systems.
+- **Navigator** ([[NAVIGATOR-BROWSING]], [[NAVIGATOR-ROOM-ADS]], [[NAVIGATOR-CREATION-AND-COMPAT]]): the four browsing tabs behind one search packet, room ad promotions, and room creation.
+- **Inventory** ([[INVENTORY-FURNITURE]], [[INVENTORY-WALLET]], [[INVENTORY-COLLECTIONS]]): the furniture inventory model, the currency wallet, and every other owned collection.
+- **Furniture** ([[FURNITURE-MODEL]], [[FURNITURE-INTERACTIONS]], [[FURNITURE-ADVANCED]]): the furniture definition model, the full interaction-type catalog, and the standalone subsystems (rollers, teleports, mystery boxes, and more) built on top of it.
+- **Rooms** ([[ROOMS-RUNTIME]], [[ROOMS-ENTRY]], [[ROOMS-HEIGHTMAP]]): the per-room goroutine and tick model, doors and doorbells, and the 2.5D heightmap and stacking system.
+
 Beyond the wiki:
 
 - `GET /docs` on a running instance (with `PIXELS_ENV=development`) serves the full interactive OpenAPI reference for every administrative route.
@@ -58,6 +67,12 @@ Beyond the wiki:
 | Getting Started | [[Home]] · [[GETTING-STARTED]] |
 | Architecture | [[ARCHITECTURE]] |
 | Architecture Internals | [[REALM-LAYOUT]] · [[HANDLERS-AND-COMMANDS]] · [[EVENTS]] · [[PROJECTIONS]] · [[CONFIGURATION]] · [[INFRASTRUCTURE]] |
+| Authentication | [[AUTH-HANDSHAKE]] · [[AUTH-SECURITY]] · [[AUTH-SSO]] |
+| Users | [[USERS-MODEL]] · [[USERS-PROFILE]] · [[USERS-BADGES-PERMISSIONS]] |
+| Navigator | [[NAVIGATOR-BROWSING]] · [[NAVIGATOR-ROOM-ADS]] · [[NAVIGATOR-CREATION-AND-COMPAT]] |
+| Inventory | [[INVENTORY-FURNITURE]] · [[INVENTORY-WALLET]] · [[INVENTORY-COLLECTIONS]] |
+| Furniture | [[FURNITURE-MODEL]] · [[FURNITURE-INTERACTIONS]] · [[FURNITURE-ADVANCED]] |
+| Rooms | [[ROOMS-RUNTIME]] · [[ROOMS-ENTRY]] · [[ROOMS-HEIGHTMAP]] |
 
 ## Links
 
