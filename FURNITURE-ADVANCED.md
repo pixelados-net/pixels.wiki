@@ -1,10 +1,10 @@
 # Standalone Interaction Subsystems
 
-Third page of the Furniture section. Some furniture behavior is too involved to live as a case in `essential`'s switch — it needs its own persistence, its own configuration, or work that spans multiple ticks. Each of these registers itself as an `External` handler (see [[FURNITURE-INTERACTIONS]]) and lives in its own package under `internal/realm/furniture/interactions`.
+Third page of the Furniture section. Some furniture behavior is too involved to live as a case in `essential`'s switch. It needs its own persistence, its own configuration, or work that spans multiple ticks. Each of these registers itself as an `External` handler (see [[FURNITURE-INTERACTIONS]]) and lives in its own package under `internal/realm/furniture/interactions`.
 
 ## Rollers
 
-Rollers move whatever is standing on them — units and stacked items alike — one tile per cycle, in the direction they face. Unlike every other interaction on this page, a roller isn't click-triggered at all; it advances on the room's own cadence:
+Rollers move whatever is standing on them, units and stacked items alike, one tile per cycle, in the direction they face. Unlike every other interaction on this page, a roller isn't click-triggered at all; it advances on the room's own cadence:
 
 ```go
 func (service *Service) Cycle(ctx context.Context, active *roomlive.Room, _ time.Time) error {
@@ -16,9 +16,9 @@ func (service *Service) Cycle(ctx context.Context, active *roomlive.Room, _ time
 }
 ```
 
-`AdvanceRollerCycle` is a per-room counter that only fires the actual step every few room ticks — rollers move at a slower, deliberate cadence, not once per 500ms tick (see [[ROOMS-RUNTIME]] for the tick itself). Each cycle: find the tile in front of the roller, resolve its surface column, check nothing already occupies the destination, and move every eligible unit or item riding the roller onto it in one batch, so a roller carrying a whole cluster of stacked items moves them together rather than tearing the stack apart.
+`AdvanceRollerCycle` is a per-room counter that only fires the actual step every few room ticks. Rollers move at a slower, deliberate cadence, not once per 500ms tick (see [[ROOMS-RUNTIME]] for the tick itself). Each cycle finds the tile in front of the roller, resolves its surface column, checks nothing already occupies the destination, and moves every eligible unit or item riding the roller onto it in one batch, so a roller carrying a whole cluster of stacked items moves them together rather than tearing the stack apart.
 
-Position writes are batched rather than persisted per-step: `enqueuePersistence` queues the moved item, and a background `runPersistence` loop flushes the batch, so a roller running continuously doesn't generate one database write per tile per item.
+Position writes are batched rather than persisted per step: `enqueuePersistence` queues the moved item, and a background `runPersistence` loop flushes the batch, so a roller running continuously doesn't generate one database write per tile per item.
 
 ## Teleports
 
@@ -37,7 +37,7 @@ const (
 )
 ```
 
-`Cycle` advances any transit whose phase deadline has elapsed, each phase driving one small piece of the animation (open the source, hide the unit, place them at the destination, open the destination, walk them off). The phase machine exists because a teleport that spans two different rooms can't be a single atomic move — the destination room might not even be active yet — so each step is a resumable, timed transition rather than one function call.
+`Cycle` advances any transit whose phase deadline has elapsed, each phase driving one small piece of the animation (open the source, hide the unit, place them at the destination, open the destination, walk them off). The phase machine exists because a teleport that spans two different rooms can't be a single atomic move: the destination room might not even be active yet, so each step is a resumable, timed transition rather than one function call.
 
 ## Rentables
 
@@ -48,11 +48,11 @@ func (state State) ActiveAt(now time.Time) bool { ... }
 func (state State) SecondsRemaining(now time.Time) int32 { ... }
 ```
 
-Expiry is computed against the stored end time rather than ticked down by a background job, the same pattern room ads use (see [[NAVIGATOR-ROOM-ADS]]) — a rental "expires" the instant its window passes, for every reader, without anything needing to notice in real time.
+Expiry is computed against the stored end time rather than ticked down by a background job, the same pattern room ads use (see [[NAVIGATOR-ROOM-ADS]]). A rental "expires" the instant its window passes, for every reader, without anything needing to notice in real time.
 
 ## Love locks
 
-Love locks require confirmation from two players before they commit to their locked state — one player starts it, the other must independently confirm, and either side can cancel before both have:
+Love locks require confirmation from two players before they commit to their locked state. One player starts it, the other must independently confirm, and either side can cancel before both have:
 
 ```go
 type Store interface {
@@ -63,7 +63,7 @@ type Store interface {
 }
 ```
 
-The pending confirmation is itself durable — it survives a disconnect between the two clicks, since there's no guarantee both players are online in the same short window.
+The pending confirmation is itself durable. It survives a disconnect between the two clicks, since there's no guarantee both players are online in the same short window.
 
 ## Mystery boxes
 
@@ -82,13 +82,13 @@ Clicking a charged firework explodes it (broadcast the explosion state to the ro
 
 ## The custom stack helper
 
-`stackheight` is not a furniture *interaction* — nothing clicks it — it's a dedicated packet handler (`instack`) that lets a room's owner or a rights-holder pin an exact stack height override onto a placed item, for furniture whose natural stack height doesn't match what the room designer wants stacked on it:
+`stackheight` is not a furniture *interaction*. Nothing clicks it. It's a dedicated packet handler (`instack`) that lets a room's owner or a rights-holder pin an exact stack height override onto a placed item, for furniture whose natural stack height doesn't match what the room designer wants stacked on it:
 
 ```go
 func normalizedHeight(height int32) (*int32, error)
 ```
 
-The normalized value feeds directly into the surface resolver's column model described in [[ROOMS-HEIGHTMAP]] — this is the mechanism that lets a designer manually correct a stacking quirk without waiting for a definition-level fix.
+The normalized value feeds directly into the surface resolver's column model described in [[ROOMS-HEIGHTMAP]]. This is the mechanism that lets a designer manually correct a stacking quirk without waiting for a definition-level fix.
 
 ## The furniture games bridge
 
@@ -103,12 +103,12 @@ func (service *Service) UseFurniture(ctx context.Context, request essential.Requ
 }
 ```
 
-The real game logic — Battle Banzai's flood fill, Freeze's explosions, Football's ball physics — lives in the room realm's own games service, described in [[ARCHITECTURE]]. This package exists purely so a game-tile click, which arrives through the same generic furniture-click path as everything else on this page, can hand off to that service without the furniture realm needing to know anything about how the games work.
+The real game logic, Battle Banzai's flood fill, Freeze's explosions, Football's ball physics, lives in the room realm's own games service, described in [[ARCHITECTURE]] and detailed in [[GAMES-OVERVIEW]]. This package exists purely so a game-tile click, which arrives through the same generic furniture-click path as everything else on this page, can hand off to that service without the furniture realm needing to know anything about how the games work.
 
 ## Decor items driven from elsewhere
 
-A few interaction types aren't dispatched from the furniture realm at all — they're read directly by the commands that own the surrounding feature. Post-its check for `sticky_pole` (the wall pole a post-it board hangs from) directly in the post-it command, and mannequins check for `background_toner` directly in the mannequin command. These aren't part of `essential`'s registry because the behavior they gate isn't a click response — it's a placement-time constraint owned entirely by that feature's own command.
+A few interaction types aren't dispatched from the furniture realm at all. They're read directly by the commands that own the surrounding feature. Post-its check for `sticky_pole` (the wall pole a post-it board hangs from) directly in the post-it command, and mannequins check for `background_toner` directly in the mannequin command. These aren't part of `essential`'s registry because the behavior they gate isn't a click response, it's a placement-time constraint owned entirely by that feature's own command.
 
 ## Composing behavior
 
-Nothing stops a definition from combining a generic behavior with a specialized one at different points in its lifecycle — a roller can carry a die, a switch can sit next to a teleporter. Because each interaction type is resolved independently per item rather than per room, there's no ordering dependency to manage: `essential.Use` and every package on this page each look only at the one item they were called with.
+Nothing stops a definition from combining a generic behavior with a specialized one at different points in its lifecycle. A roller can carry a die; a switch can sit next to a teleporter. Because each interaction type is resolved independently per item rather than per room, there's no ordering dependency to manage: `essential.Use` and every package on this page each look only at the one item they were called with.

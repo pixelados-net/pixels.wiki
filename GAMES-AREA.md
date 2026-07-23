@@ -1,10 +1,10 @@
 # Battle Banzai and Freeze
 
-Second page of the Games section. Both games are about claiming territory — Banzai by locking tiles into a flood-filled region, Freeze by eliminating the opposing team from a shared field. [[GAMES-OVERVIEW]] covers the dispatch, team-gate, and timer mechanics both share; this page covers what makes each distinct.
+Second page of the Games section. Both games are about claiming territory: Banzai by locking tiles into a flood-filled region, Freeze by eliminating the opposing team from a shared field. [[GAMES-OVERVIEW]] covers the dispatch, team-gate, and timer mechanics both share; this page covers what makes each distinct.
 
 ## Battle Banzai: step, lock, flood-fill capture
 
-Setup scans every `battlebanzai_tile` in the room, computes their bounding rectangle, and builds a board sized to it — the arena is however the tiles are actually laid out, not a fixed size. Each tile is a compact two-field state:
+Setup scans every `battlebanzai_tile` in the room, computes their bounding rectangle, and builds a board sized to it. The arena is however the tiles are actually laid out, not a fixed size. Each tile is a compact two-field state:
 
 ```go
 type Tile struct {
@@ -36,9 +36,9 @@ func (tile *Tile) Step(team uint8, stealPoints int, lockPoints int) (int, bool) 
 }
 ```
 
-Stepping on a neutral or enemy tile claims it at progress zero (an enemy tile being claimed pays a small steal bonus); stepping on your own team's tile advances it, and the third step locks it permanently. A locked tile can never be stolen back — the only way to affect it further is through the capture mechanic below.
+Stepping on a neutral or enemy tile claims it at progress zero (an enemy tile being claimed pays a small steal bonus); stepping on your own team's tile advances it, and the third step locks it permanently. A locked tile can never be stolen back. The only way to affect it further is through the capture mechanic below.
 
-Locking a tile immediately attempts a **flood-fill capture** of the largest fully-enclosed region belonging to your team — a breadth-first search over every unlocked-or-enemy tile, discarding any candidate region that touches the arena's outer edge:
+Locking a tile immediately attempts a **flood-fill capture** of the largest fully-enclosed region belonging to your team: a breadth-first search over every unlocked-or-enemy tile, discarding any candidate region that touches the arena's outer edge:
 
 ```go
 func (board *Board) CaptureLargest(team uint8) []int {
@@ -59,7 +59,7 @@ func (board *Board) CaptureLargest(team uint8) []int {
 }
 ```
 
-An edge-touching region is never captured, because it isn't actually enclosed — this is the rule that makes surrounding an opponent's tiles meaningful rather than every step-3 lock instantly capturing the entire remaining board. Every tile in the captured region is force-set to `{Team: team, Progress: 2}` — captured tiles are locked, not merely re-teamed, so a large capture is worth defending immediately once it happens.
+An edge-touching region is never captured, because it isn't actually enclosed. This is the rule that makes surrounding an opponent's tiles meaningful rather than every step-3 lock instantly capturing the entire remaining board. Every tile in the captured region is force-set to `{Team: team, Progress: 2}`. Captured tiles are locked, not merely re-teamed, so a large capture is worth defending immediately once it happens.
 
 The orchestration ties scoring to both effects of one step:
 
@@ -74,11 +74,11 @@ if totalPoints != 0 {
 }
 ```
 
-Battle Banzai also reuses Football's ball-physics engine for its `battlebanzai_puck` furniture — kicking the puck moves it exactly like a football, but landing on a tile calls the tile-step logic above instead of checking for a goal, one concrete example of the cross-game reuse [[GAMES-OVERVIEW]] encourages. A `battlebanzai_random_teleport` tile is the arena's other movement twist: walking onto one briefly freezes the player, then teleports them to a different teleport pad in the room, chosen deterministically from the player and source tile ids rather than by true randomness.
+Battle Banzai also reuses Football's ball-physics engine for its `battlebanzai_puck` furniture: kicking the puck moves it exactly like a football, but landing on a tile calls the tile-step logic above instead of checking for a goal, one concrete example of the cross-game reuse [[GAMES-OVERVIEW]] encourages. A `battlebanzai_random_teleport` tile is the arena's other movement twist: walking onto one briefly freezes the player, then teleports them to a different teleport pad in the room, chosen deterministically from the player and source tile ids rather than by true randomness.
 
 ## Freeze: throw, delayed blast, elimination
 
-Freeze participants are exactly whoever is on a team when the match starts — walking onto a `freeze_gate_*` after the match has begun doesn't join it. Each starts with a fixed life count, one snowball, and blast radius one:
+Freeze participants are exactly whoever is on a team when the match starts. Walking onto a `freeze_gate_*` after the match has begun doesn't join it. Each starts with a fixed life count, one snowball, and blast radius one:
 
 ```go
 for playerID, team := range snapshot.Teams {
@@ -88,7 +88,7 @@ for playerID, team := range snapshot.Teams {
 }
 ```
 
-Throwing a snowball — from an owned `freeze_tile` you're adjacent to, or an adjacent `freeze_block` — doesn't resolve instantly. It's scheduled with a two-second fuse and resolved on a later room tick, the only one of the four games with this real-time delay:
+Throwing a snowball, from an owned `freeze_tile` you're adjacent to, or an adjacent `freeze_block`, doesn't resolve instantly. It's scheduled with a two-second fuse and resolved on a later room tick, the only one of the four games with this real-time delay:
 
 ```go
 state.freezeBalls = append(state.freezeBalls, freeze.Throw{
@@ -97,7 +97,7 @@ state.freezeBalls = append(state.freezeBalls, freeze.Throw{
 })
 ```
 
-When the fuse expires, the blast generates a ray of points from its center — orthogonal by default, diagonal or all eight directions ("massive") if the thrower picked up those boosts — stopping at the first invalid or blocked tile along each ray:
+When the fuse expires, the blast generates a ray of points from its center (orthogonal by default, diagonal or all eight directions ("massive") if the thrower picked up those boosts), stopping at the first invalid or blocked tile along each ray:
 
 ```go
 func Explosion(center grid.Point, radius int, diagonal bool, massive bool, valid func(grid.Point) bool) []grid.Point {
@@ -108,7 +108,7 @@ func Explosion(center grid.Point, radius int, diagonal bool, massive bool, valid
 }
 ```
 
-Every player standing on a hit point (other than the thrower) takes a hit — unless shielded or already frozen:
+Every player standing on a hit point (other than the thrower) takes a hit, unless shielded or already frozen:
 
 ```go
 func (player *Player) Hit(now time.Time, frozen time.Duration, lostSnowballs int, lostBoost int) bool {
@@ -123,7 +123,7 @@ func (player *Player) Hit(now time.Time, frozen time.Duration, lostSnowballs int
 }
 ```
 
-A defeated player is server-teleported to a `freeze_exit` tile. Hitting your own team scores negative points rather than positive — friendly fire is actively discouraged, not merely unrewarded:
+A defeated player is server-teleported to a `freeze_exit` tile. Hitting your own team scores negative points rather than positive: friendly fire is actively discouraged, not merely unrewarded:
 
 ```go
 func FreezePoints(ownerTeam uint8, targetTeam uint8, points int) int {
@@ -134,7 +134,7 @@ func FreezePoints(ownerTeam uint8, targetTeam uint8, points int) int {
 }
 ```
 
-`freeze_block` tiles caught in a blast break and may drop a power-up, chosen by hashing the block and player ids together rather than a true random draw — deterministic per pairing, which is what makes the mechanic reproducible in tests:
+`freeze_block` tiles caught in a blast break and may drop a power-up, chosen by hashing the block and player ids together rather than a true random draw. The result is deterministic per pairing, which is what makes the mechanic reproducible in tests:
 
 ```go
 func Drop(blockID int64, playerID int64, chance int) (PowerUp, bool) {
@@ -149,7 +149,7 @@ func Drop(blockID int64, playerID int64, chance int) (PowerUp, bool) {
 }
 ```
 
-Power-ups extend range, add snowballs, unlock diagonal or massive blasts, add a life, or grant a temporary shield — walking onto a broken block (not clicking it) collects whichever one it revealed.
+Power-ups extend range, add snowballs, unlock diagonal or massive blasts, add a life, or grant a temporary shield. Walking onto a broken block (not clicking it) collects whichever one it revealed.
 
 A match ends the moment at most one team still has a living member, checked after every hit:
 
@@ -160,4 +160,4 @@ func freezeMatchOver(players map[int64]*freeze.Player) bool {
 }
 ```
 
-When that happens, Freeze calls `finish` directly rather than waiting for the shared timer — Freeze is the one game on this page with its own real win condition independent of the timer running out.
+When that happens, Freeze calls `finish` directly rather than waiting for the shared timer. Freeze is the one game on this page with its own real win condition independent of the timer running out.

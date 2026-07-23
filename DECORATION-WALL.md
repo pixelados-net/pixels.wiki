@@ -1,10 +1,10 @@
 # Wall Items and Post-its
 
-Second page of the Decoration section. Wall-mounted furniture — posters, frames, post-its — is a different placement model from floor furniture: no footprint, no rotation, no stacking, just a fixed spot on a wall plane. This page covers that generic path and the one wall item with real interactive state, the post-it.
+Second page of the Decoration section. Wall-mounted furniture (posters, frames, post-its) is a different placement model from floor furniture: no footprint, no rotation, no stacking, just a fixed spot on a wall plane. This page covers that generic path and the one wall item with real interactive state, the post-it.
 
 ## Wall placement is its own command path
 
-Wall items don't go through the floor placement flow described in [[FURNITURE-MODEL]] and [[ROOMS-HEIGHTMAP]] at all — there's no footprint to validate against the surface resolver, because a wall item never occupies a grid tile. Placement instead validates a wall-coordinate string and, for most wall items, that's the entire behavior:
+Wall items don't go through the floor placement flow described in [[FURNITURE-MODEL]] and [[ROOMS-HEIGHTMAP]] at all. There's no footprint to validate against the surface resolver, because a wall item never occupies a grid tile. Placement instead validates a wall-coordinate string and, for most wall items, that's the entire behavior:
 
 ```go
 func (handler Handler) placeWall(ctx context.Context, command Command, ...) error {
@@ -23,11 +23,11 @@ func (handler Handler) placeWall(ctx context.Context, command Command, ...) erro
 }
 ```
 
-A poster or a picture frame is, mechanically, exactly this and nothing more: a `Kind: KindWall` definition with no special `InteractionType`, placed at a wall position, broadcast once as an add packet. There's no separate "picture" behavior to implement — the generic wall-add path *is* the picture behavior. What distinguishes one wall item from another is entirely catalog data (`SpriteID`, `Name`, `Description`) and, when relevant, the `ExtraData` a definition happens to carry.
+A poster or a picture frame is, mechanically, exactly this and nothing more: a `Kind: KindWall` definition with no special `InteractionType`, placed at a wall position, broadcast once as an add packet. There's no separate "picture" behavior to implement; the generic wall-add path *is* the picture behavior. What distinguishes one wall item from another is entirely catalog data (`SpriteID`, `Name`, `Description`) and, when relevant, the `ExtraData` a definition happens to carry.
 
 ## The one-per-room constraint pattern
 
-A small number of wall interaction types are meant to exist once per room — a mood light is the concrete example (see [[DECORATION-AMBIENCE]]) — and placement enforces that by scanning the room's current items before allowing a second one:
+A small number of wall interaction types are meant to exist once per room. A mood light is the concrete example (see [[DECORATION-AMBIENCE]]), and placement enforces that by scanning the room's current items before allowing a second one:
 
 ```go
 if definition.InteractionType == "dimmer" {
@@ -39,7 +39,7 @@ if definition.InteractionType == "dimmer" {
 }
 ```
 
-`UniqueInteractionType` is passed down into the same `Place` call every other wall item uses — uniqueness is enforced once, at the placement boundary, rather than duplicated into every interaction type that happens to need it. A future one-per-room wall item only needs to opt into this check by interaction type string, not implement its own scan.
+`UniqueInteractionType` is passed down into the same `Place` call every other wall item uses. Uniqueness is enforced once, at the placement boundary, rather than duplicated into every interaction type that happens to need it. A future one-per-room wall item only needs to opt into this check by interaction type string, not implement its own scan.
 
 ## Post-its: the wall item with real state
 

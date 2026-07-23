@@ -16,11 +16,11 @@ type Definition struct {
 }
 ```
 
-The development catalog enables three: credits (`-1`), duckets (`0`), and diamonds (`5`) — those exact protocol ids matter because the client renders currency icons by number, not by name. Adding a seasonal currency is a catalog entry and client text, not a schema change or a redeploy.
+The development catalog enables three: credits (`-1`), duckets (`0`), and diamonds (`5`). Those exact protocol ids matter because the client renders currency icons by number, not by name. Adding a seasonal currency is a catalog entry and client text, not a schema change or a redeploy.
 
 ## One mutation surface
 
-Every balance change in the entire codebase — catalog purchases, crafting's credit-furniture exchange, camera photo purchases, room ad promotions, achievement rewards, admin corrections — goes through the same narrow service contract:
+Every balance change in the entire codebase (catalog purchases, crafting's credit-furniture exchange, camera photo purchases, room ad promotions, achievement rewards, admin corrections) goes through the same narrow service contract:
 
 ```go
 // Granter applies signed player currency mutations.
@@ -38,11 +38,11 @@ type GrantParams struct {
 }
 ```
 
-A charge is just a `Grant` with a negative amount and a reason. There's no separate "debit" method to keep in sync with "credit" — one code path, one place to get atomicity right. Currency types marked `Ledger` additionally write an append-only audit entry per mutation, which is what lets an operator answer "where did this player's balance actually come from" for the currencies that need that accountability (typically the premium ones), without paying the storage cost for every type.
+A charge is just a `Grant` with a negative amount and a reason. There's no separate "debit" method to keep in sync with "credit", one code path, one place to get atomicity right. Currency types marked `Ledger` additionally write an append-only audit entry per mutation, which is what lets an operator answer "where did this player's balance actually come from" for the currencies that need that accountability (typically the premium ones), without paying the storage cost for every type.
 
 ## Why nothing is cached
 
-The live player carries a deliberately thin `Holder` — it knows the player's ID and reads balances through the service on demand. There is no cached balance sitting on the live player that could drift from the database:
+The live player carries a deliberately thin `Holder`. It knows the player's ID and reads balances through the service on demand. There is no cached balance sitting on the live player that could drift from the database:
 
 ```go
 // Wallet reads the current durable wallet through a narrow reader contract.
@@ -76,4 +76,4 @@ Balances are sent at login (part of the authentication bootstrap in [[AUTH-SSO]]
 
 ## Administration
 
-`/api/admin/currencies/{wallet,grant,deduct,set,types}` exposes the same service to staff, with the standard actor-and-reason audit trail. Grants can optionally trigger a localized in-client alert (`alert: true`) — the response distinguishes `alertRequested` from `alertSent` so a grant to an offline player still reports success without falsely claiming the player was notified.
+`/api/admin/currencies/{wallet,grant,deduct,set,types}` exposes the same service to staff, with the standard actor-and-reason audit trail. Grants can optionally trigger a localized in-client alert (`alert: true`). The response distinguishes `alertRequested` from `alertSent` so a grant to an offline player still reports success without falsely claiming the player was notified.

@@ -1,6 +1,6 @@
 # The Games Engine
 
-First page of the Games section. Four furniture-based games are fully server-authoritative: Battle Banzai, Freeze, Football, and Tag (in its IceTag, Rollerskate, and Bunnyrun variants). This page covers what all four share — one package, one dispatch chain, one room-tick cycle, one team/timer/scoring model — before [[GAMES-AREA]] and [[GAMES-TEAM]] cover what makes each game distinct. As [[ARCHITECTURE]] notes, these are the real playable games; `gamecenter` is a separate, genuinely thin external-lobby realm.
+First page of the Games section. Four furniture-based games are fully server-authoritative: Battle Banzai, Freeze, Football, and Tag (in its IceTag, Rollerskate, and Bunnyrun variants). This page covers what all four share: one package, one dispatch chain, one room-tick cycle, one team/timer/scoring model, before [[GAMES-AREA]] and [[GAMES-TEAM]] cover what makes each game distinct. As [[ARCHITECTURE]] notes, these are the real playable games; `gamecenter` is a separate, genuinely thin external-lobby realm.
 
 ## One package, one state struct per room
 
@@ -19,7 +19,7 @@ func (service *Service) UseFurniture(ctx context.Context, request essential.Requ
 }
 ```
 
-Registered against `essential.Service` as an `External` handler (see [[FURNITURE-INTERACTIONS]]), so an unrecognized click falls through the generic interaction registry until this adapter claims it. Every active room that hosts game furniture gets exactly one `roomState` struct holding **all four** games' live state at once — a board for Banzai, three arenas for Tag's variants, in-flight balls for Football, live players for Freeze — keyed by room id in `service.states`. A room can physically host furniture from more than one game, though which one it's officially "playing" is resolved by a fixed-priority scan:
+Registered against `essential.Service` as an `External` handler (see [[FURNITURE-INTERACTIONS]]), so an unrecognized click falls through the generic interaction registry until this adapter claims it. Every active room that hosts game furniture gets exactly one `roomState` struct holding **all four** games' live state at once: a board for Banzai, three arenas for Tag's variants, in-flight balls for Football, live players for Freeze, keyed by room id in `service.states`. A room can physically host furniture from more than one game, though which one it's officially "playing" is resolved by a fixed-priority scan:
 
 ```go
 func roomGameKind(active *roomlive.Room) string {
@@ -34,7 +34,7 @@ func roomGameKind(active *roomlive.Room) string {
 }
 ```
 
-Every game furniture item is recognized purely by its `InteractionType` string — there's no separate "is this a game item" flag on the definition, the same convention [[FURNITURE-INTERACTIONS]] uses everywhere else.
+Every game furniture item is recognized purely by its `InteractionType` string. There's no separate "is this a game item" flag on the definition, the same convention [[FURNITURE-INTERACTIONS]] uses everywhere else.
 
 ## Two ways a game reacts: clicks and movement
 
@@ -60,11 +60,11 @@ func (service *Service) UseFurniture(ctx context.Context, request UseRequest) (b
 }
 ```
 
-But Battle Banzai's tile stepping, team-gate joining (both Banzai and Freeze), Tag's field join/leave, and Football's walk-into kick are **not** clicks at all — they're driven by the same `furniture.walkedon`/`walkedoff` and unit-movement bus events that drive pressure plates and effect tiles elsewhere in the codebase (see [[FURNITURE-INTERACTIONS]] and [[ROOMS-ENTITIES]]). A game reacting to a player simply walking somewhere isn't a special case; it's the same event plumbing every other occupancy-driven furniture interaction already uses.
+But Battle Banzai's tile stepping, team-gate joining (both Banzai and Freeze), Tag's field join/leave, and Football's walk-into kick are **not** clicks at all. They're driven by the same `furniture.walkedon`/`walkedoff` and unit-movement bus events that drive pressure plates and effect tiles elsewhere in the codebase (see [[FURNITURE-INTERACTIONS]] and [[ROOMS-ENTITIES]]). A game reacting to a player simply walking somewhere isn't a special case; it's the same event plumbing every other occupancy-driven furniture interaction already uses.
 
 ## Team gates: one shared join mechanism
 
-Battle Banzai and Freeze both assign players to one of four teams by walking onto a colored gate — there's no team-selection dialog, the gate *is* the selector:
+Battle Banzai and Freeze both assign players to one of four teams by walking onto a colored gate. There's no team-selection dialog; the gate *is* the selector:
 
 ```go
 if team, gate := gateTeam(kind); gate {
@@ -92,15 +92,15 @@ func gateTeam(kind string) (int32, bool) {
 }
 ```
 
-`wired` here is `internal/realm/room/world/wired/game`, the same ephemeral team-and-score store WIRED's own "give score" and "join team" trigger actions use outside of a furniture-game context — the games engine doesn't maintain a separate team system, it's a consumer of WIRED's. Football has no team gates at all (its own gate is a clothing swap, covered in [[GAMES-TEAM]]); Tag has no gates either — participation is auto-join by stepping onto the field, covered in [[GAMES-TEAM]].
+`wired` here is `internal/realm/room/world/wired/game`, the same ephemeral team-and-score store WIRED's own "give score" and "join team" trigger actions use outside of a furniture-game context. The games engine doesn't maintain a separate team system; it's a consumer of WIRED's. Football has no team gates at all (its own gate is a clothing swap, covered in [[GAMES-TEAM]]); Tag has no gates either. Participation is auto-join by stepping onto the field, covered in [[GAMES-TEAM]].
 
 ## The shared timer and match boundary
 
-A single `game_timer` furniture item, when present, is what starts and stops a match — clicking it with furniture-management rights toggles start/pause, and because there's exactly one timer per room state, every game type co-located in that room shares the same match boundary. Its step ladder (`30s, 60s, 120s, 180s, 300s, 600s` by default, Arcturus-compatible) is parsed from the placed timer's `CustomParams`, the same free-form configuration field described in [[FURNITURE-MODEL]].
+A single `game_timer` furniture item, when present, is what starts and stops a match. Clicking it with furniture-management rights toggles start/pause, and because there's exactly one timer per room state, every game type co-located in that room shares the same match boundary. Its step ladder (`30s, 60s, 120s, 180s, 300s, 600s` by default, Arcturus-compatible) is parsed from the placed timer's `CustomParams`, the same free-form configuration field described in [[FURNITURE-MODEL]].
 
 ## The room-tick cycle, not a separate goroutine
 
-Exactly like rollers, teleports, pets, and bots (see [[ROOMS-ENTITIES]]), the games engine has no timer or goroutine of its own — it hooks the room's existing owner-loop tick:
+Exactly like rollers, teleports, pets, and bots (see [[ROOMS-ENTITIES]]), the games engine has no timer or goroutine of its own. It hooks the room's existing owner-loop tick:
 
 ```go
 rooms.AddCyclePublisher(service.Cycle)
@@ -119,7 +119,7 @@ func (service *Service) Cycle(ctx context.Context, active *roomlive.Room, now ti
 }
 ```
 
-One `Cycle` call per room per tick drives all four games' time-based work — Freeze's scheduled explosions, Football's incremental ball movement, Tag's per-minute progression credit, and the shared timer countdown — in a fixed, cheap order; a room with none of these active pays almost nothing, since each sub-cycle exits immediately when it finds no due work.
+One `Cycle` call per room per tick drives all four games' time-based work in a fixed, cheap order: Freeze's scheduled explosions, Football's incremental ball movement, Tag's per-minute progression credit, and the shared timer countdown. A room with none of these active pays almost nothing, since each sub-cycle exits immediately when it finds no due work.
 
 ## Ending a match and scoring
 
@@ -144,15 +144,15 @@ func (service *Service) finish(ctx context.Context, active *roomlive.Room, start
 }
 ```
 
-`finish` only produces a durable score row (`room_game_scores`, one row per participant per match) for players who are in WIRED's `Teams` map — meaning only games that actually call `JoinTeam` leave a persistent record. Battle Banzai and Freeze do; Football and Tag don't, so their matches are functionally ephemeral beyond the achievement progress events each one fires directly (Football's per-goal progress, Tag's per-minute progress) — worth knowing before assuming all four games are symmetric in what survives a match.
+`finish` only produces a durable score row (`room_game_scores`, one row per participant per match) for players who are in WIRED's `Teams` map, meaning only games that actually call `JoinTeam` leave a persistent record. Battle Banzai and Freeze do; Football and Tag don't, so their matches are functionally ephemeral beyond the achievement progress events each one fires directly (Football's per-goal progress, Tag's per-minute progress). Worth knowing before assuming all four games are symmetric in what survives a match.
 
 ## Shared broadcast helpers
 
 All four reuse the same small set of projection helpers rather than each defining their own packets:
 
-- **`projectState`** — writes one furniture item's multi-state `ExtraData` and broadcasts the furniture state packet (header `2376`). Used for the timer countdown, Banzai's leader-indicator sphere, Football's scoreboards, Tag's pole flashes.
-- **`projectStatesBatch`** — the same, batched across several tiles in one packet (header `1453`). Used for Banzai's captured region and Freeze's blast wave.
-- **`sendPlaying`** — toggles the client's `PLAYING_GAME` flag (header `448`) on gate or field join/leave.
-- **`coordinator.NotifyScore`** / **`coordinator.AddScore`** — fire WIRED's score-related triggers and, for team games, mutate the shared team score.
+- **`projectState`**: writes one furniture item's multi-state `ExtraData` and broadcasts the furniture state packet (header `2376`). Used for the timer countdown, Banzai's leader-indicator sphere, Football's scoreboards, Tag's pole flashes.
+- **`projectStatesBatch`**: the same, batched across several tiles in one packet (header `1453`). Used for Banzai's captured region and Freeze's blast wave.
+- **`sendPlaying`**: toggles the client's `PLAYING_GAME` flag (header `448`) on gate or field join/leave.
+- **`coordinator.NotifyScore`** and **`coordinator.AddScore`**: fire WIRED's score-related triggers and, for team games, mutate the shared team score.
 
-Because every game routes through these same helpers, adding a fifth game means reusing this vocabulary rather than inventing new packet plumbing — the pattern established here is deliberately the extension point.
+Because every game routes through these same helpers, adding a fifth game means reusing this vocabulary rather than inventing new packet plumbing. The pattern established here is deliberately the extension point.

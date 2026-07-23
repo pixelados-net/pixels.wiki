@@ -4,7 +4,7 @@ Second page of the Authentication section. It covers the current state of the Di
 
 ## Diffie-Hellman: current status
 
-The wire protocol defines an in-band Diffie-Hellman negotiation — RSA-signed prime and generator, an encrypted public key exchange — and `networking/crypto/diffie` defines exactly those contracts:
+The wire protocol defines an in-band Diffie-Hellman negotiation (RSA-signed prime and generator, an encrypted public key exchange), and `networking/crypto/diffie` defines exactly those contracts:
 
 ```go
 // Provider prepares protocol Diffie-Hellman values.
@@ -52,7 +52,7 @@ For a real deployment, terminate TLS in front of the server (`wss://` at your re
 
 ## Configuration you must not leave at defaults
 
-Everything boots with defaults for development convenience, and three of those defaults are published in this repository — which makes them exactly as secret as a sticky note on the monitor:
+Everything boots with defaults for development convenience, and three of those defaults are published in this repository, which makes them exactly as secret as a sticky note on the monitor:
 
 | Variable | Default | Why you must change it |
 |---|---|---|
@@ -60,4 +60,4 @@ Everything boots with defaults for development convenience, and three of those d
 | `SSO_KEY` | `pixels-development-sso-key-change-me` | HMAC key deriving the Redis storage keys for tickets. |
 | `PIXELS_ENV` | `development` | Leaves connection security optional and exposes `/docs`. Set `production`. |
 
-Related knobs with sane defaults you may still want to tune: `SSO_DEFAULT_TTL` (five minutes; tickets are consumed within seconds in a healthy flow, so shorter is fine), `SSO_PREFIX` (Redis namespacing when sharing an instance), and the `PIXELS_WS_*` family — outbound queue size, read/write timeouts, ping cadence — that governs the WebSocket layer everything above rides on.
+Related knobs with sane defaults you may still want to tune: `SSO_DEFAULT_TTL` (five minutes; tickets are consumed within seconds in a healthy flow, so shorter is fine), `SSO_PREFIX` (Redis namespacing when sharing an instance), and the `PIXELS_WS_*` family, outbound queue size, read/write timeouts, ping cadence, that governs the WebSocket layer everything above rides on.

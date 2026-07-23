@@ -19,7 +19,7 @@ _ = registry.Register(inticket.Header, Ticket(authenticator),
 	netconn.AllowStates(netconn.StateHandshaking), netconn.AllowUnauthenticated())
 ```
 
-Only a handful of packets carry `AllowUnauthenticated`; everything else implicitly requires an authenticated session. That's why no realm handler ever re-checks "is this user logged in" — a packet that reaches a realm handler could not have arrived otherwise.
+Only a handful of packets carry `AllowUnauthenticated`; everything else implicitly requires an authenticated session. That's why no realm handler ever re-checks "is this user logged in": a packet that reaches a realm handler could not have arrived otherwise.
 
 Transitions are validated too: the state machine only permits legal moves (`Created → Handshaking`, `Handshaking → Securing`, back, and forward into authentication), and an illegal transition disconnects with a typed reason instead of leaving the session in an undefined phase.
 

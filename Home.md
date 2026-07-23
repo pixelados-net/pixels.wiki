@@ -53,8 +53,9 @@ From there, six feature-focused sections go deep on the systems players actually
 - **Inventory** ([[INVENTORY-FURNITURE]], [[INVENTORY-WALLET]], [[INVENTORY-COLLECTIONS]]): the furniture inventory model, the currency wallet, and every other owned collection.
 - **Furniture** ([[FURNITURE-MODEL]], [[FURNITURE-INTERACTIONS]], [[FURNITURE-ADVANCED]]): the furniture definition model, the full interaction-type catalog, and the standalone subsystems (rollers, teleports, mystery boxes, and more) built on top of it.
 - **Rooms** ([[ROOMS-RUNTIME]], [[ROOMS-ENTRY]], [[ROOMS-HEIGHTMAP]], [[ROOMS-ENTITIES]]): the per-room goroutine and tick model, doors and doorbells, the 2.5D heightmap and stacking system, and how players, bots, pets, and furniture share and synchronize that one room.
-- **Decoration** ([[DECORATION-SEATING]], [[DECORATION-WALL]], [[DECORATION-AMBIENCE]]): the furniture that acts through movement and the surface system rather than clicks — seats, rollers, teleports, wall items, post-its, room paint, and the mood light.
+- **Decoration** ([[DECORATION-SEATING]], [[DECORATION-WALL]], [[DECORATION-AMBIENCE]]): the furniture that acts through movement and the surface system rather than clicks: seats, rollers, teleports, wall items, post-its, room paint, and the mood light.
 - **Games** ([[GAMES-OVERVIEW]], [[GAMES-AREA]], [[GAMES-TEAM]]): the shared engine behind the four server-authoritative furniture games, and what makes Battle Banzai, Freeze, Football, and Tag each distinct.
+- **Plugins** ([[PLUGINS-OVERVIEW]], [[PLUGINS-SDK]], [[PLUGINS-DEPLOYMENT]]): native Go plugin architecture, the controlled SDK capabilities, and compatible build/deployment procedures.
 
 Beyond the wiki:
 
@@ -77,6 +78,7 @@ Beyond the wiki:
 | Rooms | [[ROOMS-RUNTIME]] · [[ROOMS-ENTRY]] · [[ROOMS-HEIGHTMAP]] · [[ROOMS-ENTITIES]] |
 | Decoration | [[DECORATION-SEATING]] · [[DECORATION-WALL]] · [[DECORATION-AMBIENCE]] |
 | Games | [[GAMES-OVERVIEW]] · [[GAMES-AREA]] · [[GAMES-TEAM]] |
+| Plugins | [[PLUGINS-OVERVIEW]] · [[PLUGINS-SDK]] · [[PLUGINS-DEPLOYMENT]] |
 
 ## Links
 

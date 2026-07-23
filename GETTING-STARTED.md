@@ -94,7 +94,7 @@ Or build one locally from the repository root:
 docker build -t pixels .
 ```
 
-The image is a multi-stage build. The first stage compiles a static binary with `CGO_ENABLED=0`; the second copies only that binary, its CA certificates, and the two small JSON assets it reads by default (`i18n/translations.json`, `currency/types.json`) onto an empty `scratch` base. There's no shell, no package manager, and nothing else in the final image beyond what the process itself needs to run.
+The image is a multi-stage build. The first stage compiles with CGO enabled because Go's native plugin loader requires dynamic linking. The Alpine runtime contains only the resulting binary, its runtime libraries, CA certificates, and the i18n catalog. Currency definitions are supplied through `PIXELS_CURRENCY_TYPES`, so no currency JSON asset is copied into the image.
 
 Run it with your configuration passed in as environment variables:
 

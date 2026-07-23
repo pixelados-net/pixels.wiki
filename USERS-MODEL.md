@@ -8,7 +8,7 @@ Pixels keeps two representations of the same person, deliberately separated:
 
 The **durable player** is the database record and everything reachable from it: identity, profile, settings, wardrobe, badges, currencies, club membership. It exists whether or not the player is online, and it is the only authority. Admin routes (`/api/admin/players/…`) operate on this layer, which is why you can create, edit, or sanction a player who has never connected once.
 
-The **live player** (`internal/realm/player/live`) is an in-memory projection created at login and released at disconnect. It carries hot, frequently-read snapshots — current look, motto, club level, client settings, effect state — so packet handlers and the room engine never touch PostgreSQL to answer "what does this avatar look like right now." A room full of thirty avatars re-renders from memory, not from thirty queries.
+The **live player** (`internal/realm/player/live`) is an in-memory projection created at login and released at disconnect. It carries hot, frequently-read snapshots (current look, motto, club level, client settings, effect state) so packet handlers and the room engine never touch PostgreSQL to answer "what does this avatar look like right now." A room full of thirty avatars re-renders from memory, not from thirty queries.
 
 The rule that keeps the two in sync: **durable state is written first, then the live snapshot is updated from the committed result.** A crash between the two costs a stale projection until reconnect, never a lost write. The settings handler shows the shape literally: persist through the service, then `player.SetClientSettings(…)` with the record that came back.
 
@@ -34,7 +34,7 @@ type Binding struct {
 }
 ```
 
-The registry indexes bindings both ways — player → connection and connection → player — behind an `RWMutex`. Every authenticated packet handler starts by resolving the sender through it, and every "push this to player 42" projection resolves the target connection through it. Handlers use a standard helper shape you'll see across realms:
+The registry indexes bindings both ways, player to connection and connection to player, behind an `RWMutex`. Every authenticated packet handler starts by resolving the sender through it, and every "push this to player 42" projection resolves the target connection through it. Handlers use a standard helper shape you'll see across realms:
 
 ```go
 current, found := handler.Bindings.FindByConnection(binding.ConnectionKey{Kind: connection.ConnectionKind, ID: connection.ConnectionID})
