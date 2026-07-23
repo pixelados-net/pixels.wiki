@@ -134,4 +134,4 @@ func (service *Service) CanAnswerDoorbell(ctx context.Context, roomID int64, own
 }
 ```
 
-The owner can always answer; a rights-holder can answer without owning the room; and a global `AnswerAnyDoorbell` permission node lets staff answer requests in any room, the same escalation pattern used throughout [[USERS-BADGES-PERMISSIONS]]. Accepting a doorbell request re-enters the visitor through the normal enter command with `Trusted: true`, so a doorbell approval doesn't bypass anything else in the chain above it. It just supplies the one bypass that was missing.
+The owner can always answer; a rights-holder can answer without owning the room; and a global `AnswerAnyDoorbell` permission node lets staff answer requests in any room, the same escalation pattern documented in [[USERS-PERMISSIONS]]. Accepting a doorbell request re-enters the visitor through the normal enter command with `Trusted: true`, so a doorbell approval doesn't bypass anything else in the chain above it. It just supplies the one bypass that was missing.

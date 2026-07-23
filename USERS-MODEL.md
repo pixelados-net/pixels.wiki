@@ -1,6 +1,6 @@
 # The Player Model
 
-First page of the Users section. It explains the single most important idea in how Pixels handles people: the split between the durable player and the live player, and the binding registry that ties both to a connection. [[USERS-PROFILE]] covers the durable state families; [[USERS-BADGES-PERMISSIONS]] covers badges and authorization.
+First page of the Users section. It explains the single most important idea in how Pixels handles people: the split between the durable player and the live player, and the binding registry that ties both to a connection. [[USERS-PROFILE]] covers the durable state families, [[USERS-BADGES-PERMISSIONS]] covers badges, and [[USERS-PERMISSIONS]] covers hotel authorization.
 
 ## Durable player versus live player
 

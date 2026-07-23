@@ -34,7 +34,7 @@ For those packets, Pixels still implements the wire contract exactly as specifie
 
 ## Getting started
 
-New to the project? Start with **[[GETTING-STARTED]]**: dependencies, minimum configuration, seeding the database, issuing your first SSO ticket, and how to build and run the server, including as a container.
+New to the project? Start with **[[GETTING-STARTED]]**: dependencies, minimum configuration, seeding the database, issuing your first SSO ticket, and how to build and run the server, including as a container. Before a real deployment, read **[[PRODUCTION-SETUP]]** and the complete **[[ENVIRONMENT-VARIABLES]]** reference.
 
 Once it's running, **[[ARCHITECTURE]]** walks through how the codebase is organized and what each realm is responsible for. When you're ready to go deeper, the Architecture Internals pages explain every core concept before you read a line of code, and they're written to be read in order:
 
@@ -47,15 +47,15 @@ Once it's running, **[[ARCHITECTURE]]** walks through how the codebase is organi
 
 From there, six feature-focused sections go deep on the systems players actually touch, each split across a few pages so no single one runs long:
 
-- **Authentication** ([[AUTH-HANDSHAKE]], [[AUTH-SECURITY]], [[AUTH-SSO]]): the connection state machine, the current status of the Diffie-Hellman handshake, and how SSO tickets get a player from an external login into a live connection.
-- **Users** ([[USERS-MODEL]], [[USERS-PROFILE]], [[USERS-BADGES-PERMISSIONS]]): the durable-versus-live player split, profile and figure data, and the badge and permission systems.
+- **Authentication** ([[AUTH-CONNECTIONS]], [[AUTH-HANDSHAKE]], [[AUTH-SECURITY]], [[AUTH-SSO]]): the transport independent connection contract, the state machine, the current status of the Diffie Hellman handshake, and how SSO tickets create a live session.
+- **Users** ([[USERS-MODEL]], [[USERS-PROFILE]], [[USERS-BADGES-PERMISSIONS]], [[USERS-PERMISSIONS]]): the durable and live player split, profile and figure data, badges, and the hotel permission resolver.
 - **Navigator** ([[NAVIGATOR-BROWSING]], [[NAVIGATOR-ROOM-ADS]], [[NAVIGATOR-CREATION-AND-COMPAT]]): the four browsing tabs behind one search packet, room ad promotions, and room creation.
 - **Inventory** ([[INVENTORY-FURNITURE]], [[INVENTORY-WALLET]], [[INVENTORY-COLLECTIONS]]): the furniture inventory model, the currency wallet, and every other owned collection.
 - **Furniture** ([[FURNITURE-MODEL]], [[FURNITURE-INTERACTIONS]], [[FURNITURE-ADVANCED]]): the furniture definition model, the full interaction-type catalog, and the standalone subsystems (rollers, teleports, mystery boxes, and more) built on top of it.
 - **Rooms** ([[ROOMS-RUNTIME]], [[ROOMS-ENTRY]], [[ROOMS-HEIGHTMAP]], [[ROOMS-ENTITIES]]): the per-room goroutine and tick model, doors and doorbells, the 2.5D heightmap and stacking system, and how players, bots, pets, and furniture share and synchronize that one room.
 - **Decoration** ([[DECORATION-SEATING]], [[DECORATION-WALL]], [[DECORATION-AMBIENCE]]): the furniture that acts through movement and the surface system rather than clicks: seats, rollers, teleports, wall items, post-its, room paint, and the mood light.
 - **Games** ([[GAMES-OVERVIEW]], [[GAMES-AREA]], [[GAMES-TEAM]]): the shared engine behind the four server-authoritative furniture games, and what makes Battle Banzai, Freeze, Football, and Tag each distinct.
-- **Plugins** ([[PLUGINS-OVERVIEW]], [[PLUGINS-SDK]], [[PLUGINS-DEPLOYMENT]]): native Go plugin architecture, the controlled SDK capabilities, and compatible build/deployment procedures.
+- **Plugins** ([[PLUGINS-OVERVIEW]], [[PLUGINS-CREATING]], [[PLUGINS-LISTENERS]], [[PLUGINS-COMMANDS]], [[PLUGINS-SDK]], [[PLUGINS-DEPLOYMENT]]): native Go plugin architecture, creation, listeners, Brigodier commands, permission integration, SDK capabilities, and compatible deployment.
 
 Beyond the wiki:
 
@@ -67,18 +67,18 @@ Beyond the wiki:
 
 | Category | Pages |
 |---|---|
-| Getting Started | [[Home]] · [[GETTING-STARTED]] |
+| Getting Started | [[Home]] · [[GETTING-STARTED]] · [[PRODUCTION-SETUP]] · [[ENVIRONMENT-VARIABLES]] |
 | Architecture | [[ARCHITECTURE]] |
 | Architecture Internals | [[REALM-LAYOUT]] · [[HANDLERS-AND-COMMANDS]] · [[EVENTS]] · [[PROJECTIONS]] · [[CONFIGURATION]] · [[INFRASTRUCTURE]] |
-| Authentication | [[AUTH-HANDSHAKE]] · [[AUTH-SECURITY]] · [[AUTH-SSO]] |
-| Users | [[USERS-MODEL]] · [[USERS-PROFILE]] · [[USERS-BADGES-PERMISSIONS]] |
+| Authentication | [[AUTH-CONNECTIONS]] · [[AUTH-HANDSHAKE]] · [[AUTH-SECURITY]] · [[AUTH-SSO]] |
+| Users | [[USERS-MODEL]] · [[USERS-PROFILE]] · [[USERS-BADGES-PERMISSIONS]] · [[USERS-PERMISSIONS]] |
 | Navigator | [[NAVIGATOR-BROWSING]] · [[NAVIGATOR-ROOM-ADS]] · [[NAVIGATOR-CREATION-AND-COMPAT]] |
 | Inventory | [[INVENTORY-FURNITURE]] · [[INVENTORY-WALLET]] · [[INVENTORY-COLLECTIONS]] |
 | Furniture | [[FURNITURE-MODEL]] · [[FURNITURE-INTERACTIONS]] · [[FURNITURE-ADVANCED]] |
 | Rooms | [[ROOMS-RUNTIME]] · [[ROOMS-ENTRY]] · [[ROOMS-HEIGHTMAP]] · [[ROOMS-ENTITIES]] |
 | Decoration | [[DECORATION-SEATING]] · [[DECORATION-WALL]] · [[DECORATION-AMBIENCE]] |
 | Games | [[GAMES-OVERVIEW]] · [[GAMES-AREA]] · [[GAMES-TEAM]] |
-| Plugins | [[PLUGINS-OVERVIEW]] · [[PLUGINS-SDK]] · [[PLUGINS-DEPLOYMENT]] |
+| Plugins | [[PLUGINS-OVERVIEW]] · [[PLUGINS-CREATING]] · [[PLUGINS-LISTENERS]] · [[PLUGINS-COMMANDS]] · [[PLUGINS-SDK]] · [[PLUGINS-DEPLOYMENT]] |
 
 ## Links
 

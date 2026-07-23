@@ -3,6 +3,8 @@
 **Getting Started**
 - [[Home]]
 - [[GETTING-STARTED]]
+- [[PRODUCTION-SETUP]]
+- [[ENVIRONMENT-VARIABLES]]
 
 **Architecture**
 - [[ARCHITECTURE]]
@@ -16,6 +18,7 @@
 - [[INFRASTRUCTURE]]
 
 **Authentication**
+- [[AUTH-CONNECTIONS]]
 - [[AUTH-HANDSHAKE]]
 - [[AUTH-SECURITY]]
 - [[AUTH-SSO]]
@@ -24,6 +27,7 @@
 - [[USERS-MODEL]]
 - [[USERS-PROFILE]]
 - [[USERS-BADGES-PERMISSIONS]]
+- [[USERS-PERMISSIONS]]
 
 **Navigator**
 - [[NAVIGATOR-BROWSING]]
@@ -55,3 +59,11 @@
 - [[GAMES-OVERVIEW]]
 - [[GAMES-AREA]]
 - [[GAMES-TEAM]]
+
+**Plugins**
+- [[PLUGINS-OVERVIEW]]
+- [[PLUGINS-CREATING]]
+- [[PLUGINS-LISTENERS]]
+- [[PLUGINS-COMMANDS]]
+- [[PLUGINS-SDK]]
+- [[PLUGINS-DEPLOYMENT]]

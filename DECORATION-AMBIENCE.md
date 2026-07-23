@@ -86,7 +86,7 @@ func (handler Handler) handleDimmer(ctx context.Context, player *playerlive.Play
 }
 ```
 
-Reading the current three presets is open to anyone in the room (it's how the client shows the preset picker at all), while saving or toggling requires the same room-management check used throughout the furniture and decoration commands (see [[USERS-BADGES-PERMISSIONS]] for how room-scoped rights are resolved). Because a room can only ever hold one dimmer item, enforced at placement time (see [[DECORATION-WALL]]), "the room's mood light state" and "this one wall item's state" are the same durable record; there's no ambiguity about which dimmer a save applies to.
+Reading the current three presets is open to anyone in the room (it's how the client shows the preset picker at all), while saving or toggling requires the same room-management check used throughout the furniture and decoration commands (see [[USERS-PERMISSIONS]] for hotel permission resolution). Because a room can only ever hold one dimmer item, enforced at placement time (see [[DECORATION-WALL]]), "the room's mood light state" and "this one wall item's state" are the same durable record; there's no ambiguity about which dimmer a save applies to.
 
 Applying a change re-encodes the dimmer's own wall item as an update and broadcasts it exactly like any other wall item mutation:
 

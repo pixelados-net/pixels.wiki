@@ -1,6 +1,6 @@
 # SSO Tickets and Login
 
-Third page of the Authentication section. It covers the credential itself: how tickets are created, why they're single-use by construction, what happens when one is consumed, and the bootstrap the client receives. See [[AUTH-HANDSHAKE]] and [[AUTH-SECURITY]] for everything leading up to this moment.
+This page covers the credential itself: how tickets are created, why they are single use by construction, what happens when one is consumed, and the bootstrap the client receives. See [[AUTH-CONNECTIONS]], [[AUTH-HANDSHAKE]], and [[AUTH-SECURITY]] for everything leading up to this moment.
 
 ## Why tickets
 
@@ -49,7 +49,7 @@ The full walkthrough, including the seeded players, lives in [[GETTING-STARTED]]
 
 ```sh
 curl -X POST http://127.0.0.1:3000/api/sso/tickets \
-  -H "X-API-Key: pixels-dev-key" \
+  -H "X-API-Key: pixels-development-access-key-change-me" \
   -H "Content-Type: application/json" \
   -d '{"playerId": 1}'
 ```

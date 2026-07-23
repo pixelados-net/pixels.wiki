@@ -1,6 +1,6 @@
-# Badges, Permissions, and Seeds
+# Badges and Development Seeds
 
-Third page of the Users section, covering the badge shelf, the hotel-wide permission system, and the development players every guide assumes.
+Third page of the Users section, covering the badge shelf and the development players every guide assumes. Hotel authorization and its permission groups are documented separately in [[USERS-PERMISSIONS]].
 
 ## Badge inventory
 
@@ -14,21 +14,6 @@ The operations are small and deliberate:
 - **Achievement badges upgrade in place.** When progression levels you from `ACH_RoomEntry1` to `ACH_RoomEntry2`, the existing row's code is replaced, preserving its slot if equipped. You wear the highest level, never a collection of superseded ones.
 
 Grants also push incremental packets (badge added, refreshed lists) so the client's badge tab updates without relogging, the projection pattern from [[PROJECTIONS]].
-
-## Permissions
-
-`internal/permission` is hotel-wide infrastructure rather than a player subpackage, because every realm consumes it. The model has three layers:
-
-1. **Groups**: named tiers (member, moderator, administrator) that players belong to.
-2. **Nodes**: namespaced capability strings a group holds, such as `crafting.altar.manage.any` or `moderation.guide.duty`. Realms register their nodes in code at startup and seed group assignments in SQL; checking is one interface everywhere:
-
-```go
-allowed, err := permissions.HasPermission(ctx, actorID, craftingpolicy.AltarManageAny)
-```
-
-3. **Per-player overrides**: explicit allows on top of group membership, for the "this one moderator also handles X" cases without inventing a group per exception.
-
-Two patterns built on this are worth recognizing. **Admin actor authorization**: every administrative HTTP route authorizes the *acting* staff member (the `X-Actor-Player-ID` header or `actorPlayerId` body field) against a node, and mutations record that actor plus a reason in audit tables. The API key gets you through the door, the node decides what you can touch, the audit remembers you did. **Perks**: a node can optionally register a perk name, and the client-visible `USER_PERKS` packet is derived from exactly that mapping: protocol perks are a projection of the permission system, not a parallel concept to drift from it.
 
 ## The development players
 

@@ -1,6 +1,6 @@
 # Connection Lifecycle and Handshake
 
-First page of the Authentication section. It covers what happens between a WebSocket opening and the moment a session is allowed to present credentials: the connection state machine and the handshake packets. Continue with [[AUTH-SECURITY]] for encryption and [[AUTH-SSO]] for the login itself.
+This page covers what happens between a transport opening and the moment a session is allowed to present credentials: the connection state machine and the handshake packets. Read [[AUTH-CONNECTIONS]] for the transport boundary, continue with [[AUTH-SECURITY]] for byte wrapping, and use [[AUTH-SSO]] for the login itself.
 
 ## The connection state machine
 
@@ -25,7 +25,7 @@ Transitions are validated too: the state machine only permits legal moves (`Crea
 
 ## The handshake packets
 
-A Nitro client opens the WebSocket (`GET /ws`) and sends a short metadata sequence before authenticating. Pixels accepts, in the early states:
+A Nitro client currently opens the WebSocket (`GET /ws`) and sends a short metadata sequence before authenticating. The shared session would accept the same packet sequence from any future transport adapter. Pixels accepts, in the early states:
 
 | Packet | Purpose | What Pixels does |
 |---|---|---|
@@ -40,4 +40,4 @@ The machine ID exchange deserves a note: when the client presents nothing usable
 
 ## Where handlers for this live
 
-The handshake handlers are deliberately outside any gameplay realm, in `internal/realm/connection/handlers/handshake` and `internal/realm/connection/handlers/security`. They're the only handlers in the codebase allowed to run before authentication, and the split mirrors the two phases: `handshake` owns client metadata and key-exchange packets, `security` owns machine identity and the SSO ticket.
+The handshake handlers are deliberately outside any gameplay realm, in `internal/realm/connection/handlers/handshake` and `internal/realm/connection/handlers/security`. They are the only handlers in the codebase allowed to run before authentication. `handshake` owns client metadata and key exchange packets. `security` owns machine identity and the SSO ticket. Neither package imports the WebSocket adapter.

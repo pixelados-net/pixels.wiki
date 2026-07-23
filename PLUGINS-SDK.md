@@ -1,8 +1,10 @@
 # Plugin SDK
 
-Second page of the Plugins section. The public contracts live below `sdk/`;
-host implementations follow the same capability-first navigation as realms,
-under `internal/plugin/{command,event,player,route,permission,...}`.
+This page is the compact capability reference. The public contracts live below
+`sdk/`; host implementations follow the same capability first navigation as
+realms, under `internal/plugin/{command,event,player,route,permission,...}`.
+Use [[PLUGINS-CREATING]], [[PLUGINS-LISTENERS]], and [[PLUGINS-COMMANDS]] for
+the complete tutorials.
 
 ## Registration and permissions
 
@@ -44,9 +46,10 @@ host.Players().Intercept(func(ctx context.Context, packet plugin.InterceptContex
 The plugin event hub is separate from Pixels' post-commit internal bus. A plugin
 can subscribe but cannot publish arbitrary realm events. SDK 1.x exposes:
 
-- `player.connected`, a non-cancellable notification after authentication.
-- `chat.send`, a cancellable event after native word filtering and before WIRED
-  and room delivery. Its `Text` may also be replaced.
+| Event | Behavior |
+|---|---|
+| `player.connected` | Notification after authentication |
+| `chat.send` | Mutable and cancellable event after native filtering and before WIRED or room delivery |
 
 Listeners run from larger to smaller priority. `IgnoreCancelled` skips a
 listener when a previous one already vetoed a cancellable event. A failure in

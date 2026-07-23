@@ -35,4 +35,4 @@ The service then validates in order: the actor's rights over the room, the copy 
 
 ## Administration
 
-For moderation cases (a promotion with copy that slipped through filters), operators can inspect and force-cancel through the admin API, with the standard acting-staff-member authorization and audit trail described in [[USERS-BADGES-PERMISSIONS]].
+For moderation cases (a promotion with copy that slipped through filters), operators can inspect and force-cancel through the admin API, with the standard acting staff authorization and audit trail described in [[USERS-PERMISSIONS]].

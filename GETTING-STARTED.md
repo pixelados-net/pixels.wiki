@@ -1,6 +1,6 @@
 # Getting Started
 
-This page covers what you need before running Pixels, the minimum configuration to get a working instance up, and how to build and run it as a container. For the full configuration reference, package layout and every available route, see the repository [`README`](https://github.com/niflaot/pixels#readme).
+This page covers what you need before running Pixels, the minimum configuration to get a working instance up, and how to build and run it as a container. Use [[ENVIRONMENT-VARIABLES]] for every available setting and [[PRODUCTION-SETUP]] before exposing a deployment publicly.
 
 ## Dependencies
 
@@ -67,7 +67,7 @@ Clients don't log in with a username and password against Pixels directly. Whate
 
 ```sh
 curl -X POST http://127.0.0.1:3000/api/sso/tickets \
-  -H "X-API-Key: pixels-dev-key" \
+  -H "X-API-Key: pixels-development-access-key-change-me" \
   -H "Content-Type: application/json" \
   -d '{"playerId": 1}'
 ```
@@ -103,6 +103,8 @@ docker run --rm -p 3000:3000 --env-file .env ghcr.io/niflaot/pixels:latest
 ```
 
 The container listens on `0.0.0.0:3000` by default. Database migrations are not applied by the image on startup; run them the same way as in local development, against your target database, before pointing a container at it.
+
+The image being available does not by itself make the current security handshake production ready. [[PRODUCTION-SETUP]] documents the remaining secure channel blocker and the required operational checklist.
 
 ## Minimum requirements
 
